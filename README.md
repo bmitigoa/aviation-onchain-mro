@@ -1,5 +1,12 @@
 # Aviation On-Chain MRO
 
+[![CI](https://github.com/bmitigoa/aviation-onchain-mro/actions/workflows/test.yml/badge.svg)](https://github.com/bmitigoa/aviation-onchain-mro/actions/workflows/test.yml)
+![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?logo=solidity)
+![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C)
+![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-v5.4-4E5EE4?logo=openzeppelin)
+![Tests](https://img.shields.io/badge/tests-84%20passing-brightgreen)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Tamper-evident aircraft maintenance records and serialized part traceability, enforced by smart contracts.**
 
 Aviation On-Chain MRO is a set of Solidity smart contracts, with off-chain tools, for recording aircraft **Maintenance, Repair and Overhaul (MRO)** on an EVM blockchain. It registers aircraft and serialized parts, enforces each part's life cycle (a scrapped part can never return to service, and a part past its life limit cannot be installed), and keeps an append-only maintenance log in which every entry is signed by an accountable engineer, carries the SHA-256 fingerprint of its supporting document and, for Required Inspection Items, is not released until a second, independent inspector signs it off.
@@ -506,20 +513,21 @@ The contracts model concepts from aviation maintenance regulation. They are a re
 * **Confidentiality.** On a public chain, part histories and fleet activity are visible to anyone. Only hashes and short descriptions are stored, but commercially sensitive fleets should use a permissioned EVM network.
 * **Calendar limits are not modelled.** Shelf life and calendar-based limits (in addition to hours and cycles) are not yet supported.
 * **Inspector sign-off is a direct transaction.** Inspectors cannot yet sign off-chain and be relayed the way engineers can.
+* **Independence is checked by address.** If an engineer signs through a smart-contract wallet that the inspector also controls, the own-work check cannot detect it; organisations should keep engineer and inspector keys separate.
+* **Amendments are open to any engineer.** Every amendment records who made it, but it is not limited to the original engineer.
+* **No aircraft retirement or emergency pause** yet.
 * **Not audited.** The contracts have extensive tests but have not had an independent security audit.
 
 ## 20. Roadmap
 
-1. ~~**Lifecycle enforcement and append-only records**~~: done (scrapped is terminal, removal before scrap, amendments, auditor flags).
-2. ~~**Cryptographic sign-off**~~: done (EIP-712, ERC-1271, nonces and deadlines, SHA-256 documents, Merkle batches).
-3. ~~**Release certificates, life-limited parts and RII dual sign-off**~~: done.
-4. **Testnet deployment** with verified contracts and published addresses.
-5. **Inspector sign-off by EIP-712 signature**, using the same relayer flow as engineers.
-6. **Calendar-limited parts** and shelf-life tracking.
-7. **Auditor dashboard**: enter a serial number and see the part's full history, certificates and remaining life.
-8. **QR / NFC tags** linking a physical part to its on-chain record.
-9. **IPFS pinning** for maintenance documents.
-10. **Permissioned network deployment** (e.g. Hyperledger Besu) for an operator/MRO consortium.
+1. **Testnet deployment** with verified contracts and published addresses.
+2. **Inspector sign-off by EIP-712 signature**, using the same relayer flow as engineers.
+3. **Calendar-limited parts** and shelf-life tracking.
+4. **Aircraft retirement** and an emergency pause for incident response.
+5. **Auditor dashboard**: enter a serial number and see the part's full history, certificates and remaining life.
+6. **QR / NFC tags** linking a physical part to its on-chain record.
+7. **IPFS pinning** for maintenance documents.
+8. **Permissioned network deployment** (e.g. Hyperledger Besu) for an operator/MRO consortium.
 
 ---
 

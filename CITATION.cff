@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Aviation On-Chain MRO: Tamper-Evident Aircraft Maintenance Records and Serialized Part Traceability"
+type: software
+authors:
+  - family-names: Mitigoa
+    given-names: Baraka
+    orcid: "https://orcid.org/0009-0004-0349-2917"
+repository-code: "https://github.com/bmitigoa/aviation-onchain-mro"
+license: MIT
+version: 1.0.0
+date-released: 2026-11-28
+keywords:
+  - solidity
+  - smart contracts
+  - aviation maintenance
+  - MRO
+  - traceability
+  - EIP-712
+  - Merkle tree
+  - critical infrastructure security
